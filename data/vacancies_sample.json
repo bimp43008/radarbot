@@ -1,0 +1,22 @@
+[
+  {"id": "fx-001", "title": "Стажер AI-автоматизации (LLM)", "company": "МТС Веб Сервисы",
+   "url": "https://example.com/fx-001", "region": "Москва", "salary_from": 60000, "salary_to": 60000,
+   "published_at": "2026-11-29T10:00:00+03:00",
+   "description": "Python, LLM API, n8n/LangFlow, RAG-пайплайны, PostgreSQL/Redis, Git. Оплачиваемая стажировка от 6 месяцев, менторство."},
+  {"id": "fx-002", "title": "Стажер Python-разработчик", "company": "ООО Ромашка",
+   "url": "https://example.com/fx-002", "region": "Москва", "salary_from": null, "salary_to": null,
+   "published_at": "2026-11-29T11:00:00+03:00",
+   "description": "Python, SQL, Git. Неоплачиваемая стажировка 3 месяца, possible трудоустройство."},
+  {"id": "fx-003", "title": "Senior Go-разработчик", "company": "BigTech",
+   "url": "https://example.com/fx-003", "region": "Москва", "salary_from": 400000, "salary_to": 500000,
+   "published_at": "2026-11-29T12:00:00+03:00",
+   "description": "Go, горутины, каналы, highload, 5+ лет коммерческого опыта, Kubernetes."},
+  {"id": "fx-004", "title": "Менеджер по продажам IT-решений (опыт Python приветствуется)", "company": "ПродажиПро",
+   "url": "https://example.com/fx-004", "region": "Москва", "salary_from": 80000, "salary_to": 150000,
+   "published_at": "2026-11-29T13:00:00+03:00",
+   "description": "Активные продажи, холодные звонки, выполнение плана. Опыт разработки будет плюсом."},
+  {"id": "fx-005", "title": "Junior data-аналитик", "company": "ДатаЛаб",
+   "url": "https://example.com/fx-005", "region": "Санкт-Петербург", "salary_from": 90000, "salary_to": 120000,
+   "published_at": "2026-11-29T14:00:00+03:00",
+   "description": "SQL, Python (pandas), Excel, визуализация. Коммерческий опыт от 1 года."}
+]

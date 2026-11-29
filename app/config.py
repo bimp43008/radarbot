@@ -10,5 +10,7 @@ class Settings(BaseSettings):
     hh_area: int = 1
     resume_path: str = "resume.md"
     model_config = {"env_file": ".env"}
+    sources: str = "fixture"
+    fixture_path: str = "data/vacancies_sample.json"
 
 settings = Settings()
