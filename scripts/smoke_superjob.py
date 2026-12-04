@@ -11,5 +11,6 @@ data = r.json()
 print("total:", data.get("total"))
 if data.get("objects"):
     print("keys:", sorted(data["objects"][0].keys()))
+    print("currency sample:", data["objects"][0].get("currency"))
 for v in SuperJobSource().search():
     print(v.id, "|", v.title, "|", v.company, "|", v.salary_from, v.salary_to, "| desc:", len(v.description))

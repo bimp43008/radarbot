@@ -12,6 +12,7 @@ class Vacancy(BaseModel):
     salary_to: int | None = None
     published_at: str | None = None
     description: str = ""
+    currency: str = "RUR"
 
 class Source(Protocol):
     name: str

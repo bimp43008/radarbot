@@ -37,5 +37,7 @@ class SuperJobSource:
                     salary_from=o.get("payment_from") or None, salary_to=o.get("payment_to") or None,
                     published_at=datetime.fromtimestamp(ts, tz=timezone.utc).isoformat() if ts else None,
                     description=o.get("candidat") or "",
+                    currency={"rub": "RUR", "usd": "USD", "eur": "EUR"}.get(
+                    o.get("currency"), o.get("currency") or "RUR"),
                 ))
         return out
