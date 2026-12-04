@@ -4,8 +4,9 @@ import psycopg
 from app.config import settings
 from app.scoring import score_vacancy
 from app.sources.fixture import FixtureSource
+from app.sources.superjob import SuperJobSource
 
-REGISTRY = {"fixture": FixtureSource}
+REGISTRY = {"fixture": FixtureSource, "superjob": SuperJobSource}
 
 app = FastAPI(title="radarbot")
 
@@ -30,10 +31,11 @@ def run():
                     description,published_at,score,verdict,matched_skills,gaps,red_flags,summary)
                 VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                 ON CONFLICT (id) DO NOTHING""",
-                (f"{v.source}:{v.id}", v.title, v.company, v.url, v.salary_from, v.salary_to, "RUN",
+                (f"{v.source}:{v.id}", v.title, v.company, v.url, v.salary_from, v.salary_to, v.currency,
                  v.description, v.published_at, s.score, s.verdict,
                  json.dumps(s.matched_skills), json.dumps(s.gaps), json.dumps(s.red_flags), s.summary))
-            scored.append({"id": v.id, "source": v.source, "title": v.title, "url": v.url, **s.model_dump()})
+            scored.append({"id": v.id, "source": v.source, "title": v.title, "url": v.url,
+                           "salary_from": v.salary_from, "salary_to": v.salary_to, **s.model_dump()})
         conn.commit()
 
     scored.sort(key=lambda x: x["score"], reverse=True)
