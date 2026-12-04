@@ -10,5 +10,9 @@ class Settings(BaseSettings):
     model_config = {"env_file": ".env"}
     sources: str = "fixture"
     fixture_path: str = "data/vacancies_sample.json"
+    sj_secret_key: str = ""
+    sj_keyword: str = "python стажер, ml инженер python"
+    sj_limit: int = 20 
+    sj_days: int = 3
 
 settings = Settings()
