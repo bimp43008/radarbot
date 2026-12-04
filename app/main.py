@@ -1,42 +1,23 @@
-import json
+from typing import Literal
 from fastapi import FastAPI
-import psycopg
-from app.config import settings
-from app.scoring import score_vacancy
-from app.sources.fixture import FixtureSource
-from app.sources.superjob import SuperJobSource
-
-REGISTRY = {"fixture": FixtureSource, "superjob": SuperJobSource}
+from pydantic import BaseModel
+from app import pipeline
 
 app = FastAPI(title="radarbot")
 
 @app.post("/run")
 def run():
-    sources = [REGISTRY[n.strip()]() for n in settings.sources.split(",")]
-    resume = open(settings.resume_path, encoding="utf-8").read()
+    return pipeline.run_pipeline()
 
-    with psycopg.connect(settings.database_url) as conn:
-        fetched = [v for src in sources for v in src.search()]
+@app.get("/digest")
+def digest(limit: int = 5):
+    return {"top": pipeline.get_digest(limit)}
 
-        keys = [f"{v.source}:{v.id}" for v in fetched]
-        rows = conn.execute("SELECT id FROM vacancies WHERE id = ANY(%s)", (keys,)).fetchall()
-        existing = {r[0] for r in rows}
-        fresh = [v for v in fetched if f"{v.source}:{v.id}" not in existing]
+class FeedbackIn(BaseModel):
+    vacancy_id: str
+    signal: Literal["up", "down"]
 
-        scored = []
-        for v in fresh:
-            s = score_vacancy(resume, f"{v.title}\n{v.description}")
-            conn.execute("""
-                INSERT INTO vacancies (id,title,employer,url,salary_from,salary_to,currency,
-                    description,published_at,score,verdict,matched_skills,gaps,red_flags,summary)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (id) DO NOTHING""",
-                (f"{v.source}:{v.id}", v.title, v.company, v.url, v.salary_from, v.salary_to, v.currency,
-                 v.description, v.published_at, s.score, s.verdict,
-                 json.dumps(s.matched_skills), json.dumps(s.gaps), json.dumps(s.red_flags), s.summary))
-            scored.append({"id": v.id, "source": v.source, "title": v.title, "url": v.url,
-                           "salary_from": v.salary_from, "salary_to": v.salary_to, **s.model_dump()})
-        conn.commit()
-
-    scored.sort(key=lambda x: x["score"], reverse=True)
-    return {"fetched": len(fetched), "new": len(fresh), "top": scored[:5]}
+@app.post("/feedback")
+def feedback(f: FeedbackIn):
+    pipeline.save_feedback(f.vacancy_id, f.signal)
+    return {"ok": True}
