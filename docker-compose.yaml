@@ -14,7 +14,11 @@ services:
   n8n:
     image: n8nio/n8n
     ports: ["5678:5678"]
-    environment: { GENERIC_TIMEZONE: Europe/Moscow, TZ: Europe/Moscow }
+    environment:
+      GENERIC_TIMEZONE: Europe/Moscow
+      TZ: Europe/Moscow
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
     volumes:
       - n8ndata:/home/node/.n8n
 

@@ -14,5 +14,7 @@ class Settings(BaseSettings):
     sj_keyword: str = "python стажер, ml инженер python"
     sj_limit: int = 20 
     sj_days: int = 3
+    telegram_bot_token: str = ""
+    telegram_chat_id: str = ""
 
 settings = Settings()
