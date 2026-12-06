@@ -25,7 +25,7 @@ def run_pipeline() -> dict:
                 ON CONFLICT (id) DO NOTHING""",
                 (f"{v.source}:{v.id}", v.title, v.company, v.url, v.salary_from, v.salary_to,
                 v.currency, v.description, v.published_at, s.score, s.verdict,
-                json.dumps(s.mathced_skills), json.dumps(s.gaps), json.dumps(s.red_flags), s.summary))
+                json.dumps(s.matched_skills), json.dumps(s.gaps), json.dumps(s.red_flags), s.summary))
             scored.append({"id": f"{v.source}:{v.id}", "source": v.source, "title": v.title, 
                            "url": v.url, "salary_from": v.salary_from, "salary_to": v.salary_to,
                            "currency": v.currency, **s.model_dump()})
