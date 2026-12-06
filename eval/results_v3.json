@@ -1,0 +1,101 @@
+{
+  "confusion": {
+    "skip->maybe": 6,
+    "skip->skip": 3,
+    "maybe->maybe": 3,
+    "apply->maybe": 1,
+    "maybe->skip": 2
+  },
+  "details": [
+    {
+      "id": "superjob:52168493",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 72
+    },
+    {
+      "id": "superjob:52284066",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 62
+    },
+    {
+      "id": "superjob:52298533",
+      "label": "skip",
+      "pred": "skip",
+      "score": 42
+    },
+    {
+      "id": "superjob:52298567",
+      "label": "maybe",
+      "pred": "maybe",
+      "score": 82
+    },
+    {
+      "id": "superjob:52298530",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 72
+    },
+    {
+      "id": "superjob:52312676",
+      "label": "skip",
+      "pred": "skip",
+      "score": 12
+    },
+    {
+      "id": "superjob:52323196",
+      "label": "skip",
+      "pred": "skip",
+      "score": 12
+    },
+    {
+      "id": "superjob:52323225",
+      "label": "maybe",
+      "pred": "maybe",
+      "score": 72
+    },
+    {
+      "id": "superjob:52323236",
+      "label": "apply",
+      "pred": "maybe",
+      "score": 82
+    },
+    {
+      "id": "superjob:52323237",
+      "label": "maybe",
+      "pred": "maybe",
+      "score": 72
+    },
+    {
+      "id": "superjob:52323242",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 78
+    },
+    {
+      "id": "superjob:52267037",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 62
+    },
+    {
+      "id": "superjob:52309190",
+      "label": "skip",
+      "pred": "maybe",
+      "score": 62
+    },
+    {
+      "id": "superjob:52312595",
+      "label": "maybe",
+      "pred": "skip",
+      "score": 45
+    },
+    {
+      "id": "superjob:52312605",
+      "label": "maybe",
+      "pred": "skip",
+      "score": 18
+    }
+  ]
+}
